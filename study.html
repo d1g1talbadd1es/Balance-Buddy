@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ZenSpace: Study Timer</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #dce9d5;
+      color: #2e4d36;
+      text-align: center;
+      padding: 40px;
+    }
+    button {
+      background-color: #a8cbb1;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    input {
+      width: 60px;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📚 ZenSpace: Focus Mode</h1>
+  <p>Set your study time (max 120 mins):</p>
+  <input type="number" id="study-time" value="25" min="1" max="120"> minutes
+  <button onclick="startTimer()">Start</button>
+  <h1 id="timer">00:00</h1>
+  <a href="index.html"><button>Back to Mood Check 🔁</button></a>
+
+  <script>
+    function startTimer() {
+      let minutes = parseInt(document.getElementById('study-time').value);
+      if (minutes > 120) minutes = 120;
+      let seconds = minutes * 60;
+      const display = document.getElementById('timer');
+
+      const interval = setInterval(() => {
+        let m = Math.floor(seconds / 60);
+        let s = seconds % 60;
+        display.textContent = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        if (seconds === 0) {
+          clearInterval(interval);
+          alert("⏰ Time’s up! Great work.");
+        }
+        seconds--;
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
+	

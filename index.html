@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ZenSpace: Mood Check</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #dce9d5;
+      color: #2e4d36;
+      text-align: center;
+      padding: 30px;
+    }
+    button {
+      background-color: #a8cbb1;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    textarea {
+      width: 60%;
+      height: 60px;
+      border-radius: 5px;
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌿 ZenSpace: How Are You Feeling?</h1>
+  <button onclick="handleMood('Great')">😄 Great</button>
+  <button onclick="handleMood('Good')">😊 Good</button>
+  <button onclick="handleMood('Okay')">😐 Okay</button>
+  <button onclick="handleMood('Not Good')">😢 Not Good</button>
+  <button onclick="handleMood('Stressed')">😫 Stressed</button>
+
+  <div id="why-section" style="display:none;">
+    <p>Would you like to share what’s going on?</p>
+    <textarea id="user-reason" placeholder="Write here..."></textarea><br>
+    <button onclick="showAdvice()">Get Suggestions</button>
+  </div>
+
+  <div id="advice-section" style="display:none;">
+    <h3>Here are some ideas:</h3>
+    <ul id="advice-list"></ul>
+    <a href="meditation.html"><button>Try Meditation 🧘‍♀️</button></a>
+  </div>
+
+  <script>
+    let moodHistory = JSON.parse(localStorage.getItem('moodHistory') || '[]');
+
+    function handleMood(mood) {
+      if (['Okay', 'Not Good', 'Stressed'].includes(mood)) {
+        document.getElementById('why-section').style.display = 'block';
+      } else {
+        alert("Glad you're feeling " + mood + " today!");
+        moodHistory.push(mood);
+        localStorage.setItem('moodHistory', JSON.stringify(moodHistory));
+        window.location.href = "meditation.html";
+      }
+    }
+
+    function showAdvice() {
+      const reason = document.getElementById('user-reason').value;
+      if (!reason) return alert("Please write something.");
+
+      moodHistory.push("Low");
+      localStorage.setItem('moodHistory', JSON.stringify(moodHistory));
+
+      const tips = [
+        "Try taking a short walk or stretching.",
+        "Talk to someone you trust.",
+        "Write in a journal.",
+        "Listen to calming music.",
+        "Take a break and breathe."
+      ];
+
+      const list = document.getElementById('advice-list');
+      list.innerHTML = '';
+      tips.forEach(tip => {
+        const li = document.createElement('li');
+        li.textContent = tip;
+        list.appendChild(li);
+      });
+
+      document.getElementById('advice-section').style.display = 'block';
+
+      let lowCount = moodHistory.slice(-5).filter(m => m === "Low").length;
+      if (lowCount >= 3) {
+        setTimeout(() => {
+          alert("You've been feeling down lately. Please talk to someone you trust 💬");
+        }, 2000);
+      }
+    }
+  </script>
+</body>
+</html>

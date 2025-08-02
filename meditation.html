@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ZenSpace: Meditation</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #dce9d5;
+      color: #2e4d36;
+      text-align: center;
+      padding: 40px;
+    }
+    button {
+      background-color: #a8cbb1;
+      border: none;
+      padding: 12px 24px;
+      margin-top: 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧘‍♀️ ZenSpace: Meditation Time</h1>
+  <p id="message">Click the button to begin a 5-minute calm session.</p>
+  <button onclick="startMeditation()">Start Meditation</button>
+
+  <audio id="audio" controls style="display:none;">
+    <source src="https://cdn.pixabay.com/audio/2022/03/16/audio_6686f4fd9f.mp3" type="audio/mp3">
+    Your browser does not support the audio tag.
+  </audio>
+
+  <br><br>
+  <a href="study.html"><button>Go to Study Timer 📚</button></a>
+
+  <script>
+    function startMeditation() {
+      const audio = document.getElementById("audio");
+      audio.style.display = "block";
+      audio.play();
+      document.getElementById("message").textContent = "🌿 Meditation in progress...";
+
+      setTimeout(() => {
+        audio.pause();
+        document.getElementById("message").textContent = "🧘‍♀️ Session complete. Hope you're feeling more relaxed.";
+      }, 300000); // 5 minutes = 300,000 ms
+    }
+  </script>
+</body>
+</html>
